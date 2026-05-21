@@ -1,0 +1,10 @@
+databricks-connect
+pandas
+numpy>=2.0.0
+scikit-learn
+mlflow
+pyyaml
+joblib
+pytest
+setuptools
+build

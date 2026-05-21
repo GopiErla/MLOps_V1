@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+mlruns/
+.ipynb_checkpoints/
+*.pyc
+.env
+.DS_Store
+.vscode/
+.databricks/
+build/
+dist/
+*.egg-info/

@@ -1,0 +1,21 @@
+bundle:
+  name: titanic-mlops
+
+artifacts:
+  default:
+    type: whl
+    build: pip wheel . -w dist --no-deps
+    path: .
+
+include:
+  - resources/*.yml
+
+targets:
+  dev:
+    default: true
+
+    workspace:
+      host: https://adb-7405608475115075.15.azuredatabricks.net/
+
+    run_as:
+      user_name: pavankalyanbali999@gmail.com

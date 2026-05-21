@@ -1,0 +1,51 @@
+resources:
+  jobs:
+    titanic_pipeline:
+
+      name: Titanic_MLOps_Pipeline
+
+      environments:
+        - environment_key: default
+          spec:
+            client: "1"
+            dependencies:
+              - pyyaml
+              - scikit-learn
+              - mlflow
+              - joblib
+              - pandas
+              - ../dist/titanic_mlops-0.1-py3-none-any.whl
+
+      tasks:
+
+        - task_key: ingestion
+          environment_key: default
+          notebook_task:
+            notebook_path: ../notebooks/01_data_ingestion.py
+
+        - task_key: preprocessing
+          environment_key: default
+          depends_on:
+            - task_key: ingestion
+
+          notebook_task:
+            notebook_path: ../notebooks/02_preprocessing.py
+
+        - task_key: feature_engineering
+          environment_key: default
+          depends_on:
+            - task_key: preprocessing
+
+          notebook_task:
+            notebook_path: ../notebooks/03_feature_engineering.py
+
+        - task_key: training
+          environment_key: default
+          depends_on:
+            - task_key: feature_engineering
+
+          notebook_task:
+            notebook_path: ../notebooks/04_training.py
+
+      queue:
+        enabled: true
